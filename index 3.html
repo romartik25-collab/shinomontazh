@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шиномонтаж на Кузьмы Чёрного, 21А — Минск</title>
+<meta name="description" content="Шиномонтаж в Минске, ул. Кузьмы Чёрного, 21А. Замена колёс, ремонт проколов, балансировка. Прайс, часы работы и телефон.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--panel:#1c1c1c;--line:#2e2e2e;--text:#f3f3f1;--mute:#a3a3a0;--orange:#ff6a13;
+--head:'Oswald','Arial Narrow',Impact,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+/* первый экран */
+.hero{padding:44px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.2fr 1fr}}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:15px;font-weight:500;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:#666}
+.pill.open{color:var(--text)}
+.pill.open .dot{background:#38d27a;box-shadow:0 0 0 4px rgba(56,210,122,.22)}
+h1{font:700 clamp(40px,9vw,72px)/1.02 var(--head);text-transform:uppercase;letter-spacing:.01em;margin:22px 0 16px}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{color:var(--mute);font-size:20px;max-width:24em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--orange);color:var(--orange)}
+.btn.main{background:var(--orange);color:#fff}
+.btn.main:hover{background:#ff8a45;border-color:#ff8a45}
+.btn:not(.main):hover{background:rgba(255,106,19,.12)}
+
+/* колесо */
+.tire{width:min(74vw,320px);aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;
+background:repeating-conic-gradient(#1b1b1b 0 5deg,#0d0d0d 5deg 10deg);box-shadow:0 0 0 10px #0a0a0a,0 24px 60px rgba(255,106,19,.18);animation:spin 18s linear infinite}
+.tire::before{content:"";position:absolute;inset:17%;border-radius:50%;background:conic-gradient(#d9d9d9,#7b7b7b,#e6e6e6,#7b7b7b,#d9d9d9);box-shadow:inset 0 0 0 6px #2a2a2a}
+.tire::after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle,#ff6a13 0 22%,#181818 24%);box-shadow:0 0 0 5px #3a3a3a}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(30px,6vw,44px)/1.05 var(--head);text-transform:uppercase;margin-bottom:26px}
+
+/* прайс */
+.price{list-style:none;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.price li{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:19px}
+.price li:last-child{border:0}
+.price small{display:block;color:var(--mute);font-size:15px}
+.price b{font:700 22px var(--head);color:var(--orange);white-space:nowrap}
+.note{margin-top:16px;color:var(--mute);font-size:15px}
+
+/* контакты */
+.grid{display:grid;gap:22px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font:700 15px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.card p{font-size:21px}
+.tel{font:700 clamp(28px,6vw,36px)/1.1 var(--head);text-decoration:none;color:var(--orange)}
+.hours{width:100%;border-collapse:collapse;font-size:19px}
+.hours td{padding:6px 0}
+.hours td+td{text-align:right;font-weight:700}
+
+footer{padding:26px 0 30px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+/* кнопка звонка внизу */
+.call{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(18,18,18,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.call a{display:block;max-width:460px;margin:0 auto;text-align:center;background:var(--orange);color:#fff;font:700 22px var(--head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:14px;border-radius:12px}
+@media(min-width:900px){.call{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.tire{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="pill" id="pill" aria-live="polite"><span class="dot"></span><span id="ptext">Проверяем часы…</span></div>
+        <h1>Шиномонтаж на <em>Кузьмы Чёрного</em></h1>
+        <p class="lead">Замена колёс, ремонт проколов и балансировка. Адрес, часы и цены — прямо здесь.</p>
+        <div class="btns">
+          <a class="btn main" href="tel:+375296026999">Позвонить</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=53.9285806,27.6057857" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
+      </div>
+      <div class="tire" role="img" aria-label="Колесо"></div>
+    </div>
+  </div>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <!-- ЗАМЕНИТЬ позиции и цены на реальные из прайса шиномонтажа -->
+      <ul class="price">
+        <li><span>Замена колёс (комплект 4 шт.)<small>снятие, монтаж, балансировка</small></span><b>от 60 руб.</b></li>
+        <li><span>Ремонт прокола</span><b>от 15 руб.</b></li>
+        <li><span>Балансировка колеса</span><b>от 8 руб.</b></li>
+        <li><span>Сезонное хранение шин</span><b>по запросу</b></li>
+      </ul>
+      <p class="note">Цены ориентировочные. Точную стоимость назовут по телефону, она зависит от размера колёс.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap grid">
+      <div class="card">
+        <h3>Как нас найти</h3>
+        <p>г. Минск, ул. Кузьмы Чёрного, 21А</p>
+        <p style="margin-top:18px"><a class="tel" href="tel:+375296026999">+375 29 602-69-99</a></p>
+      </div>
+      <div class="card">
+        <h3>Часы работы</h3>
+        <!-- ВАЖНО: поставить реальные часы (и в скрипте внизу: OPEN и CLOSE) -->
+        <table class="hours"><tr><td>Ежедневно</td><td id="hrs">8:00 – 22:00</td></tr></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="y">2026</span> Шиномонтаж на Кузьмы Чёрного, Минск</div></footer>
+
+<div class="call"><a href="tel:+375296026999">Позвонить</a></div>
+
+<script>
+// Часы работы (каждый день). Поменять на реальные.
+var OPEN=8, CLOSE=22;
+document.getElementById('hrs').textContent=OPEN+':00 – '+CLOSE+':00';
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Minsk',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),m={};
+  p.forEach(function(x){m[x.type]=x.value});
+  var t=(parseInt(m.hour,10)%24)+parseInt(m.minute,10)/60;
+  var el=document.getElementById('pill'),tx=document.getElementById('ptext');
+  if(t>=OPEN&&t<CLOSE){el.classList.add('open');tx.textContent='Сейчас открыто, до '+CLOSE+':00'}
+  else{tx.textContent=t<OPEN?'Откроемся сегодня в '+OPEN+':00':'Сейчас закрыто, откроемся завтра в '+OPEN+':00'}
+})();
+</script>
+</body>
+</html>
